@@ -19,6 +19,15 @@ document.addEventListener('DOMContentLoaded', () => {
     const lockError = document.getElementById('lock-error');
     const mainContainer = document.querySelector('.container');
 
+    // Check for "unlock=true" (returning from Angry page)
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get('unlock') === 'true') {
+        lockScreen.style.display = 'none';
+        mainContainer.classList.remove('hidden-initially');
+        mainContainer.style.filter = 'none';
+        mainContainer.style.pointerEvents = 'auto';
+    }
+
     function checkPass() {
         const input = lockInput.value.toLowerCase().trim();
         // Check for variations of Sep 8 AND 2025
@@ -37,6 +46,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 mainContainer.classList.remove('hidden-initially');
                 mainContainer.style.filter = 'none';
                 mainContainer.style.pointerEvents = 'auto';
+                // Force scroll to top (Start of journey)
+                window.scrollTo(0, 0);
             }, 500);
         } else {
             // Fail
