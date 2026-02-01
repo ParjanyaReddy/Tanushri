@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Valentine ❤️</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&family=Pacifico&display=swap"
+        rel="stylesheet">
+    <!-- Confetti Library -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js" defer></script>
+    <link rel="stylesheet" href="style.css?v=6">
+</head>
+
+<body>
+
+    <!-- Background Music (User must provide bgm.mp3) -->
+    <audio id="bgm" loop>
+        <source src="PaperRings.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <div id="lock-screen">
+        <div class="lock-content">
+            <h1>🔒 Locked</h1>
+            <p>To enter this special place, answer this:</p>
+            <p class="question-text">When did we get together?</p>
+            <input type="text" id="lock-input" placeholder="e.g. Jan 1 2024">
+            <button id="unlock-btn" class="btn primary-btn">Unlock 🔑</button>
+            <p id="lock-error" class="hidden">Nope! Try again 😜</p>
+        </div>
+    </div>
+
+    <div class="container main-content hidden-initially">
+
+        <!-- Section 1: Hook -->
+        <section id="s1" class="section hook-section">
+            <!-- Floating hearts background -->
+            <div class="floating-hearts">
+                <span>❤️</span><span>💖</span><span>💕</span><span>💗</span><span>💓</span>
+            </div>
+
+            <div class="content fade-in-up">
+                <!-- Flower Gift -->
+                <div class="flower-container">
+                    <img src="https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExNmtxaGNvam5uN3FwcWYwNnZ0eWhka3BmMGRzbHltMTE1ZHA1YjhjdyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/n3KZaXLYLuyNSHEvbm/giphy.gif"
+                        alt="Flower For You" class="flower-gift">
+                </div>
+                <p class="flower-caption">Flowers for you 🌹</p>
+                <h1 class="title">Hi Tanushri ❤️</h1>
+                <p class="subtitle">I made something special for you...</p>
+                <button id="start-btn" class="btn primary-btn">Start Journey ✨</button>
+            </div>
+        </section>
+
+        <!-- Section 2: Our Story -->
+        <section id="s2" class="section story-section">
+            <!-- Days Counter -->
+            <div class="counter-box fade-in-up">
+                <p>We've been in love for</p>
+                <h2 id="days-count">0 Days</h2>
+                <p>and counting... ⏳❤️</p>
+            </div>
+
+            <button onclick="rainHearts()" class="btn-floating-hearts" title="Rain Love!">🌧️💕</button>
+
+            <h2 class="section-title fade-in-up">Our Story</h2>
+            <div class="timeline">
+                <div class="timeline-item fade-in-up">
+                    <div class="date">First Met</div>
+                    <div class="desc">Started as friends, became my favorite person 🌟</div>
+                </div>
+
+                <!-- Meeting Sticker: cheek.gif -->
+                <div class="sticker-container fade-in-up">
+                    <img src="cheek.gif" alt="Us Meeting" class="sticker">
+                </div>
+
+                <div class="timeline-item fade-in-up">
+                    <div class="date">First Date</div>
+                    <div class="desc">That flower you gave me... 🌹</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Memories (Polaroid Gallery) -->
+        <section id="s3" class="section memories-section">
+            <h2 class="section-title fade-in-up">Memories</h2>
+            <div class="gallery-container">
+                <!-- [STICKER/PHOTO 3] Bottom of the stack -->
+                <div class="polaroid" onclick="nextPhoto(this)">
+                    <img src="adventure.jpeg" alt="Adventure">
+                    <div class="caption">Adventure Trip 🚀</div>
+                </div>
+                <!-- [STICKER/PHOTO 2] Middle of the stack -->
+                <div class="polaroid" onclick="nextPhoto(this)">
+                    <img src="specials.jpeg" alt="Special Moment">
+                    <div class="caption">Falling for you... 💘</div>
+                </div>
+                <!-- [STICKER/PHOTO 1] Top of the stack (Visible first) -->
+                <div class="polaroid" onclick="nextPhoto(this)">
+                    <img src="hugg.gif" alt="Hugging">
+                    <div class="caption">Why I love you... ❤️</div>
+                </div>
+                <!-- [EXTRA MEMORY] Very Top -->
+                <div class="polaroid" onclick="nextPhoto(this)">
+                    <img src="fallingforYou.jpeg" alt="Falling for You">
+                    <div class="caption">You never forgot me ✨</div>
+                </div>
+            </div>
+            <p class="instruction">(Tap the photos!)</p>
+
+            <!-- Reason Generator -->
+            <div class="reason-container fade-in-up">
+                <button onclick="showReason()" class="btn reason-btn">Why I Love You? ❓</button>
+                <p id="reason-display" class="reason-text"></p>
+            </div>
+        </section>
+
+        <!-- Section 4: Love Letter -->
+        <section id="s4" class="section letter-section">
+            <div class="paper">
+                <div id="typewriter" class="letter-text"></div>
+            </div>
+        </section>
+
+        <!-- Section 5: The Question -->
+        <section id="s5" class="section question-section">
+            <div id="question-container" class="content">
+                <h1 class="big-question fade-in-up">Will you be my Valentine? 🌹</h1>
+                <div class="buttons">
+                    <button id="yes-btn" class="btn yes-btn">YES! 🥰</button>
+                    <!-- "No" button starts relative, becomes absolute when hovered -->
+                    <button id="no-btn" class="btn no-btn">No 😢</button>
+                </div>
+            </div>
+
+            <div id="success-container" class="hidden">
+                <h1 class="success-msg">No takebacks now! You're stuck with me! 😜</h1>
+                <p class="subtitle" style="color: var(--red); font-weight: bold;">
+                    You just made me the happiest guy alive! 🥰<br>
+                    I promise to make you the happiest girl in the world! 💖
+                </p>
+                <!-- Kissing Couple: Two GIFs side-by-side -->
+                <div class="kiss-container">
+                    <img src="meKissing.gif" alt="Me Kissing" class="kiss-sticker">
+                    <img src="sheKissing.gif" alt="She Kissing" class="kiss-sticker">
+                </div>
+
+                <!-- WhatsApp Button (Hidden initially) -->
+                <a href="https://wa.me/918688061762?text=Yes!%20I%20will%20be%20your%20Valentine!%20%E2%9D%A4%EF%B8%8F"
+                    target="_blank" id="whatsapp-btn" class="btn whatsapp-btn hidden">
+                    Tell him the good news! 💌
+                </a>
+            </div>
+
+            <footer class="footer">
+                Made with all my heart by Parjanya ❤️
+            </footer>
+        </section>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,595 @@
+:root {
+    --primary-pink: #FFD1DC;
+    --dark-pink: #FF9AA2;
+    --red: #FF6B6B;
+    --white: #FFF5F5;
+    --text-color: #4A4A4A;
+    --font-header: 'Pacifico', cursive;
+    --font-body: 'Nunito', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--white);
+    color: var(--text-color);
+    font-family: var(--font-body);
+    overflow: hidden;
+    /* Prevent default scroll, let container handle it */
+    height: 100vh;
+}
+
+/* Flower Gift in Section 1 */
+.flower-container {
+    animation: floatFlower 3s ease-in-out infinite;
+    margin-bottom: 1rem;
+    display: flex;
+    justify-content: center;
+}
+
+.flower-gift {
+    max-width: 200px;
+    height: auto;
+    mix-blend-mode: darken;
+    /* Changed to darken for potentially better result */
+    display: block;
+}
+
+.flower-caption {
+    font-family: var(--font-header);
+    color: var(--dark-pink);
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+    font-style: italic;
+}
+
+@keyframes floatFlower {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* Scroll Snap Container */
+.container {
+    height: 100vh;
+    overflow-y: scroll;
+    scroll-snap-type: y mandatory;
+    scroll-behavior: smooth;
+}
+
+.section {
+    height: 100vh;
+    width: 100vw;
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    padding: 2rem;
+    text-align: center;
+    overflow: hidden;
+}
+
+/* Typography */
+h1,
+h2,
+.title,
+.section-title,
+.big-question,
+.success-msg {
+    font-family: var(--font-header);
+    color: var(--red);
+    margin-bottom: 1rem;
+    text-shadow: 2px 2px 0px rgba(255, 209, 220, 0.5);
+}
+
+.title {
+    font-size: 3rem;
+}
+
+.section-title {
+    font-size: 2.5rem;
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+}
+
+/* Buttons */
+.btn {
+    padding: 15px 30px;
+    font-size: 1.2rem;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    font-family: var(--font-body);
+    font-weight: bold;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+}
+
+.primary-btn {
+    background: linear-gradient(45deg, var(--red), var(--dark-pink));
+    color: white;
+}
+
+.yes-btn {
+    background: linear-gradient(45deg, #FF9AA2, #FFB7B2);
+    color: white;
+    font-size: 1.5rem;
+    z-index: 10;
+}
+
+.no-btn {
+    background-color: var(--red);
+    color: white;
+    font-size: 1rem;
+    z-index: 10;
+}
+
+
+
+.btn:active {
+    transform: scale(0.95);
+}
+
+/* Custom Cursor */
+body {
+    cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="%23FF6B6B" stroke="white" stroke-width="2"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>') 10 10, auto;
+}
+
+/* Animations */
+.fade-in-up {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+/* Force first section content to be visible immediately (fallback if JS delays) */
+.hook-section .content.fade-in-up {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.fade-in-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Section 1: Background Hearts */
+.floating-hearts {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: -1;
+}
+
+.floating-hearts span {
+    position: absolute;
+    bottom: -50px;
+    font-size: 2rem;
+    animation: floatUp 10s linear infinite;
+    opacity: 0.6;
+}
+
+.floating-hearts span:nth-child(1) {
+    left: 10%;
+    animation-duration: 8s;
+    animation-delay: 0s;
+}
+
+.floating-hearts span:nth-child(2) {
+    left: 30%;
+    animation-duration: 12s;
+    animation-delay: 2s;
+}
+
+.floating-hearts span:nth-child(3) {
+    left: 50%;
+    animation-duration: 9s;
+    animation-delay: 4s;
+}
+
+.floating-hearts span:nth-child(4) {
+    left: 70%;
+    animation-duration: 11s;
+    animation-delay: 1s;
+}
+
+.floating-hearts span:nth-child(5) {
+    left: 90%;
+    animation-duration: 7s;
+    animation-delay: 3s;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Section 2: Timeline */
+.timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    align-items: center;
+}
+
+.timeline-item {
+    background: white;
+    padding: 1rem;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    width: 80%;
+}
+
+.date {
+    font-weight: bold;
+    color: var(--red);
+}
+
+.sticker {
+    max-width: 150px;
+    border-radius: 50%;
+    border: 5px solid white;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    mix-blend-mode: multiply;
+}
+
+/* Kissing Couple Layout */
+.kiss-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-top: 2rem;
+}
+
+.kiss-sticker {
+    max-width: 150px;
+    height: auto;
+    border-radius: 10px;
+    /* Optional: slight rounded corners if they are square gifs */
+    /* Remove border/shadow if you want them to blend more, or keep consistent */
+    mix-blend-mode: multiply;
+}
+
+/* Section 3: Polaroid Gallery */
+.gallery-container {
+    position: relative;
+    width: 300px;
+    height: 400px;
+}
+
+.polaroid {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: white;
+    padding: 15px 15px 40px 15px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    transform: rotate(var(--rotation));
+    transition: transform 0.5s ease, opacity 0.5s ease;
+    cursor: pointer;
+    border-radius: 2px;
+}
+
+.polaroid img {
+    width: 100%;
+    height: auto;
+    border-radius: 2px;
+}
+
+.polaroid .caption {
+    font-family: var(--font-header);
+    color: #333;
+    margin-top: 10px;
+    font-size: 1.2rem;
+}
+
+/* Bottom of stack (First in HTML) */
+.polaroid:nth-child(1) {
+    z-index: 1;
+    transform: rotate(-5deg);
+}
+
+.polaroid:nth-child(2) {
+    z-index: 2;
+    transform: rotate(5deg);
+}
+
+/* Top of stack (Last in HTML, visible first) */
+.polaroid:nth-child(3) {
+    z-index: 3;
+    transform: rotate(-2deg);
+}
+
+.polaroid:nth-child(4) {
+    z-index: 4;
+    transform: rotate(3deg);
+}
+
+.instruction {
+    margin-top: 2rem;
+    font-size: 0.9rem;
+    color: #888;
+}
+
+/* Reason Generator */
+.reason-container {
+    margin-top: 2rem;
+    min-height: 100px;
+}
+
+.reason-btn {
+    background: white;
+    color: var(--dark-pink);
+    border: 2px solid var(--dark-pink);
+    border-radius: 30px;
+    padding: 10px 25px;
+    font-size: 1rem;
+    box-shadow: none;
+    transition: all 0.3s ease;
+}
+
+.reason-btn:hover {
+    background: var(--dark-pink);
+    color: white;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(255, 154, 162, 0.4);
+}
+
+.reason-text {
+    margin-top: 1rem;
+    font-family: var(--font-header);
+    color: var(--red);
+    font-size: 1.4rem;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.5s ease;
+    min-height: 1.5em;
+    /* Reserve space */
+}
+
+/* WhatsApp Button */
+.whatsapp-btn {
+    background-color: #25D366;
+    color: white;
+    margin-top: 2rem;
+    display: inline-block;
+    text-decoration: none;
+    box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+}
+
+.whatsapp-btn:hover {
+    background-color: #128C7E;
+    transform: translateY(-2px);
+}
+
+/* Footer */
+.footer {
+    margin-top: 3rem;
+    font-size: 0.9rem;
+    color: var(--dark-pink);
+    opacity: 0.8;
+    font-family: var(--font-body);
+    font-weight: bold;
+    letter-spacing: 0.5px;
+}
+
+/* Section 4: Letter */
+.paper {
+    background-color: #fffdf0;
+    width: 90%;
+    height: 60%;
+    padding: 2rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    font-family: 'Courier New', Courier, monospace;
+    /* Typewriter feel */
+    line-height: 1.6;
+    overflow-y: auto;
+    border-radius: 5px;
+    position: relative;
+    background-image: linear-gradient(#eee .1rem, transparent .1rem);
+    background-size: 100% 1.8rem;
+}
+
+.letter-text {
+    font-size: 1.1rem;
+    color: #333;
+    white-space: pre-wrap;
+}
+
+/* Section 5: The Question */
+.buttons {
+    display: flex;
+    gap: 2rem;
+    justify-content: center;
+    align-items: center;
+    margin-top: 2rem;
+    position: relative;
+    height: 100px;
+    /* Space for button movement */
+    width: 100%;
+}
+
+.hidden {
+    display: none;
+}
+
+.bounce {
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+
+    0%,
+    20%,
+    50%,
+    80%,
+    100% {
+        transform: translateY(0);
+    }
+
+    40% {
+        transform: translateY(-30px);
+    }
+
+    60% {
+        transform: translateY(-15px);
+    }
+}
+
+/* Responsive fixes */
+@media (min-width: 768px) {
+    .container {
+        /* Desktop view framing */
+        max-width: 450px;
+        margin: 0 auto;
+        border-left: 1px solid #eee;
+        border-right: 1px solid #eee;
+        box-shadow: 0 0 50px rgba(0, 0, 0, 0.05);
+    }
+}
+
+/* Lock Screen */
+#lock-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: var(--white);
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+}
+
+.lock-content {
+    background: white;
+    padding: 2rem;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    width: 80%;
+    max-width: 400px;
+}
+
+#lock-input {
+    width: 100%;
+    padding: 10px;
+    margin: 1rem 0;
+    border: 2px solid var(--primary-pink);
+    border-radius: 10px;
+    font-size: 1rem;
+    outline: none;
+    text-align: center;
+}
+
+#lock-error {
+    color: var(--red);
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+.main-content.hidden-initially {
+    filter: blur(10px);
+    pointer-events: none;
+}
+
+
+/* Cute Counter Box */
+.counter-box {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(255, 107, 107, 0.15);
+    margin-bottom: 2rem;
+    width: 80%;
+    border: 2px dashed var(--primary-pink);
+    position: relative;
+    overflow: hidden;
+}
+
+.counter-box h2 {
+    font-size: 2.5rem;
+    color: var(--red);
+    margin: 0.5rem 0;
+}
+
+.counter-box p {
+    font-size: 1rem;
+    color: #666;
+}
+
+/* Heart Rain Button */
+.btn-floating-hearts {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: white;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    z-index: 100;
+    transition: transform 0.2s;
+}
+
+.btn-floating-hearts:hover {
+    transform: scale(1.1) rotate(10deg);
+}
+
+.shake {
+    animation: shake 0.5s;
+}
+
+@keyframes shake {
+    0% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-5px);
+    }
+
+    50% {
+        transform: translateX(5px);
+    }
+
+    75% {
+        transform: translateX(-5px);
+    }
+
+    100% {
+        transform: translateX(0);
+    }
+}
